@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Happy Birthday, [Her Name]!</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f0f0f0;
+            color: #333;
+            text-align: center;
+            margin: 0;
+            padding: 0;
+            height: 100vh;
+            width: 100vw;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            overflow: hidden;
+        }
+        .container {
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, #ffe6f7 0%, #e6e6fa 100%);
+            padding: 20px;
+            box-sizing: border-box;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            overflow-y: auto;
+        }
+        .slide {
+            display: none;
+        }
+        .slide.active {
+            display: flex;  /* Side-by-side layout */
+            align-items: center;
+            justify-content: space-between;
+            width: 100%;
+            max-width: 800px;  /* Keeps it from stretching too wide */
+            gap: 20px;  /* Space between text and image */
+            max-height: 60vh;  /* Keeps slide in view range, prevents large space usage */
+        }
+        .text-content {
+            flex: 1;  /* Text takes up available space */
+            text-align: left;  /* Align text to the left for better readability */
+        }
+        img {
+            max-width: 30%;  /* Much smaller image for balanced space */
+            max-height: 50vh;  /* Height limit to fit in view range */
+            height: auto;
+            border-radius: 10px;
+            flex-shrink: 0;  /* Prevents image from shrinking */
+        }
+        button {
+            background-color: #ff69b4;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            margin: 10px;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 16px;
+        }
+        button:hover {
+            background-color: #ff1493;
+        }
+        /* Responsive for mobile */
+        @media (max-width: 768px) {
+            .slide.active {
+                flex-direction: column;  /* Stack vertically on small screens */
+                text-align: center;
+                max-height: none;  /* Allow full height on mobile */
+            }
+            img {
+                max-width: 70%;
+                max-height: none;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Happy Birthday, Aliyah! 💖</h1>
+        <p>A little journey through our memories...</p>
+        
+        <div id="slideshow">
+            <!-- Slides will be inserted here by JS -->
+        </div>
+        
+        <button id="prevBtn">Previous</button>
+        <button id="nextBtn">Next</button>
+    </div>
+
+    <script>
+        const slides = [
+            {
+                title: "The first day we met",
+                content: "Remember that that you came to your school ICT for registration ?I made sure I took enough pictures of you that day so I can see your face when you left coz I thought that was going to be the last time i'll see you but fate has other plans and i'm so happy the plan favours us. Here's a photo to remind you. 😊",
+                image: "First.jpg"  
+            },
+            {
+                title: "That Time We for a function together in your school",
+                content: "You looked so beautiful that day. I miss you every day. ❤️",
+                image: "Second.jpg"  
+            },
+            {
+                title: "Our Future Adventures",
+                content: "Can't wait for see and kissssssssssssssssss and do everything that is in our bucket list. You're my everything.",
+                image: "Third.jpg"  
+            },
+            {
+                title: "Happy Birthday!",
+                content: "From your Skyline: I programmed this just for you because you're worth every line of code. I love you more than words can say. 🎂🎉",
+                image: "Birthday.jpg"  
+            }
+        ];
+
+        let currentSlide = 0;
+        const slideshow = document.getElementById('slideshow');
+        const prevBtn = document.getElementById('prevBtn');
+        const nextBtn = document.getElementById('nextBtn');
+
+        function showSlide(index) {
+            slideshow.innerHTML = `
+                <div class="slide active">
+                    <div class="text-content">
+                        <h2>${slides[index].title}</h2>
+                        <p>${slides[index].content}</p>
+                    </div>
+                    <img src="${slides[index].image}" alt="${slides[index].title}">
+                </div>
+            `;
+        }
+
+        function nextSlide() {
+            currentSlide = (currentSlide + 1) % slides.length;
+            showSlide(currentSlide);
+        }
+
+        function prevSlide() {
+            currentSlide = (currentSlide - 1 + slides.length) % slides.length;
+            showSlide(currentSlide);
+        }
+
+        prevBtn.addEventListener('click', prevSlide);
+        nextBtn.addEventListener('click', nextSlide);
+
+        // Initialize
+        showSlide(currentSlide);
+    </script>
+</body>
+</html> 
